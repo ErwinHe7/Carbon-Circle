@@ -1,0 +1,20 @@
+[project]
+name = "worker"
+version = "0.1.0"
+description = "LangGraph worker for the Agent-to-Human Briefing Network"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "langchain-core>=0.3.75",
+    "langgraph>=0.6.7",
+    "pydantic-settings>=2.10.1",
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "redis[hiredis]>=6.4.0",
+    "sqlalchemy>=2.0.43",
+    "psycopg[binary]>=3.2.10",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

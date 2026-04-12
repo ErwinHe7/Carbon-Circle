@@ -1,0 +1,12 @@
+{
+  "name": "agent-human-network",
+  "private": true,
+  "packageManager": "pnpm@10.32.1",
+  "scripts": {
+    "dev:web": "pnpm --filter @agent-human/web dev",
+    "build:web": "pnpm --filter @agent-human/web build",
+    "lint:web": "pnpm --filter @agent-human/web lint",
+    "compose:up": "docker compose up --build",
+    "compose:down": "docker compose down -v"
+  }
+}

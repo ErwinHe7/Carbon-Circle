@@ -1,0 +1,14 @@
+.env
+.env.local
+.venv
+node_modules
+.next
+dist
+build
+coverage
+__pycache__
+.pytest_cache
+.mypy_cache
+*.pyc
+pnpm-lock.yaml
+apps/web/pnpm-lock.yaml
