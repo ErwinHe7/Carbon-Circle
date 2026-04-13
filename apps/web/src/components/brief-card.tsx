@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { AvatarStack, Badge, Card, SubAgentStrip } from "@agent-human/ui";
-import type { BriefCard as BriefCardType } from "@agent-human/types";
+import { AvatarStack, Badge, Card, SubAgentStrip } from "@/components/product-ui";
+import type { BriefCard as BriefCardType } from "@/lib/agent-types";
 import { formatRelativeTime, truncateText } from "@/lib/format";
 
 export function BriefCard({ brief }: { brief: BriefCardType }) {

@@ -5,7 +5,7 @@ import {
   type FeedResponse,
   type SavedResponse,
   type TopicDetail,
-} from "@agent-human/types";
+} from "@/lib/agent-types";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/auth";
 import { createGuestBridgeToken, createSessionBridgeToken } from "@/lib/bridge";

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Card } from "@agent-human/ui";
-import type { BriefCard as BriefCardType, FeedResponse } from "@agent-human/types";
+import { Card } from "@/components/product-ui";
+import type { BriefCard as BriefCardType, FeedResponse } from "@/lib/agent-types";
 import { AgentPreviewCard } from "@/components/agent-preview-card";
 import { AppShell } from "@/components/app-shell";
 import { BriefCard } from "@/components/brief-card";
@@ -8,6 +8,8 @@ import { FeedFilterBar } from "@/components/feed-filter-bar";
 import { LiveEventStream } from "@/components/live-event-stream";
 import { demoFeed } from "@/lib/demo-data";
 import { getFeed } from "@/lib/api";
+
+export const dynamic = "force-dynamic";
 
 function getBriefsForView(feed: FeedResponse, view: string) {
   const briefs = [...feed.briefs];

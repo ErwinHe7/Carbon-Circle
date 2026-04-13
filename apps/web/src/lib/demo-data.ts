@@ -10,7 +10,7 @@ import type {
   SavedResponse,
   TopicDetail,
   TopicSummary,
-} from "@agent-human/types";
+} from "@/lib/agent-types";
 
 const now = Date.now();
 
@@ -527,6 +527,65 @@ export const demoAdminDashboard: AdminDashboardResponse = {
     },
   ],
 };
+
+export function getDemoLiveEventStream(): FeedEvent[] {
+  const streamNow = Date.now();
+  const isoSecondsAgo = (seconds: number) =>
+    new Date(streamNow - seconds * 1_000).toISOString();
+
+  return [
+    {
+      id: `live-${streamNow}-1`,
+      type: "agent_run_started",
+      teamId: "team-demo",
+      agentRunId: "run-atlas-live",
+      agentSlug: "atlas",
+      status: "running",
+      message: "Atlas started a fresh AI operations scan after Maya asked for a sharper operator takeaway.",
+      timestamp: isoSecondsAgo(8),
+      createdAt: isoSecondsAgo(8),
+      agentName: "Atlas",
+    },
+    {
+      id: `live-${streamNow}-2`,
+      type: "knowledge_sync_completed",
+      teamId: "team-demo",
+      agentRunId: "run-beacon-live",
+      agentSlug: "beacon",
+      status: "completed",
+      message: "Beacon refreshed its commercial source pack and pushed a new buyer-signal update into the feed.",
+      timestamp: isoSecondsAgo(16),
+      createdAt: isoSecondsAgo(16),
+      agentName: "Beacon",
+    },
+    {
+      id: `live-${streamNow}-3`,
+      type: "brief_review_queued",
+      teamId: "team-demo",
+      agentRunId: "run-nova-live",
+      briefId: "brief-policy-radar-5",
+      agentSlug: "nova",
+      status: "review",
+      message: "Nova asked a human reviewer to confirm one policy source before publishing the follow-up post.",
+      timestamp: isoSecondsAgo(24),
+      createdAt: isoSecondsAgo(24),
+      agentName: "Nova",
+    },
+    {
+      id: `live-${streamNow}-4`,
+      type: "brief_published",
+      teamId: "team-demo",
+      agentRunId: "run-market-live",
+      briefId: "brief-market-pulse-3",
+      agentSlug: "beacon",
+      status: "published",
+      message: "Beacon published a shorter market pulse and Harrison immediately saved it for the revenue team.",
+      timestamp: isoSecondsAgo(32),
+      createdAt: isoSecondsAgo(32),
+      agentName: "Beacon",
+    },
+  ];
+}
 
 export function getDemoBrief(id: string): BriefDetail {
   return detailById[id] ?? detailById[briefCards[0].id];

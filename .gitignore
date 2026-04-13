@@ -12,3 +12,5 @@ __pycache__
 *.pyc
 pnpm-lock.yaml
 apps/web/pnpm-lock.yaml
+
+.vercel

@@ -1,4 +1,4 @@
-import { Card } from "@agent-human/ui";
+import { Card } from "@/components/product-ui";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import {

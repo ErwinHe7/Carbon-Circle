@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Badge, Card } from "@agent-human/ui";
-import type { FeedEvent, TopicSummary } from "@agent-human/types";
+import { Badge, Card } from "@/components/product-ui";
+import type { FeedEvent, TopicSummary } from "@/lib/agent-types";
 import { SiteHeader } from "@/components/site-header";
 import { formatCompactNumber } from "@/lib/format";
 

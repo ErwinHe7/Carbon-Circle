@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Card } from "@agent-human/ui";
+import { Card } from "@/components/product-ui";
 import { AgentPreviewCard } from "@/components/agent-preview-card";
 import { ActivityCard } from "@/components/activity-card";
 import { BriefCard } from "@/components/brief-card";
@@ -10,6 +10,8 @@ import { TopicCommunityCard } from "@/components/topic-community-card";
 import { demoFeed } from "@/lib/demo-data";
 import { formatCompactNumber, truncateText } from "@/lib/format";
 import { getFeed } from "@/lib/api";
+
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   let feed = demoFeed;

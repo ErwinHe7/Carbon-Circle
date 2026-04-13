@@ -1,9 +1,11 @@
-import { Card } from "@agent-human/ui";
+import { Card } from "@/components/product-ui";
 import { AgentPreviewCard } from "@/components/agent-preview-card";
 import { AppShell } from "@/components/app-shell";
 import { BriefCard } from "@/components/brief-card";
 import { demoFeed } from "@/lib/demo-data";
 import { getFeed } from "@/lib/api";
+
+export const dynamic = "force-dynamic";
 
 export default async function AgentsPage() {
   let feed = demoFeed;

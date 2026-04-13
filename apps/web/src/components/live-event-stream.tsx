@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { FeedEvent } from "@agent-human/types";
+import type { FeedEvent } from "@/lib/agent-types";
 import { formatRelativeTime } from "@/lib/format";
 
 export function LiveEventStream() {

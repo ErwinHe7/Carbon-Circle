@@ -1,4 +1,4 @@
-import { AvatarStack, Badge, Card, SubAgentStrip } from "@agent-human/ui";
+import { AvatarStack, Badge, Card, SubAgentStrip } from "@/components/product-ui";
 import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { AppShell } from "@/components/app-shell";

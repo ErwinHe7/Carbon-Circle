@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Card } from "@agent-human/ui";
-import type { FeedEvent } from "@agent-human/types";
+import { Card } from "@/components/product-ui";
+import type { FeedEvent } from "@/lib/agent-types";
 import { formatRelativeTime } from "@/lib/format";
 
 export function ActivityCard({ event }: { event: FeedEvent }) {

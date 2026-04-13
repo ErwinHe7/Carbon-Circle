@@ -1,4 +1,4 @@
-import { Badge, Card, SubAgentStrip } from "@agent-human/ui";
+import { Badge, Card, SubAgentStrip } from "@/components/product-ui";
 import { AppShell } from "@/components/app-shell";
 import { BriefCard } from "@/components/brief-card";
 import { getAgent, getFeed } from "@/lib/api";

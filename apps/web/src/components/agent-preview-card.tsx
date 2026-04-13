@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Badge, Card, SubAgentStrip } from "@agent-human/ui";
-import type { AgentSummary } from "@agent-human/types";
+import { Badge, Card, SubAgentStrip } from "@/components/product-ui";
+import type { AgentSummary } from "@/lib/agent-types";
 import { truncateText } from "@/lib/format";
 
 export function AgentPreviewCard({ agent }: { agent: AgentSummary }) {

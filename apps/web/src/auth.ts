@@ -4,6 +4,25 @@ import GoogleProvider from "next-auth/providers/google";
 import { createSessionBridgeToken } from "@/lib/bridge";
 import { serverApiBaseUrl } from "@/lib/runtime-config";
 
+for (const envKey of ["AUTH_URL", "NEXTAUTH_URL", "NEXTAUTH_URL_INTERNAL", "VERCEL_URL"] as const) {
+  if (process.env[envKey] === "") {
+    delete process.env[envKey];
+  }
+}
+
+const hostedAuthOrigin =
+  process.env.AUTH_URL ??
+  process.env.NEXTAUTH_URL ??
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ??
+  process.env.VERCEL_BRANCH_URL ??
+  process.env.VERCEL_URL;
+
+if (hostedAuthOrigin && !process.env.NEXTAUTH_URL) {
+  process.env.NEXTAUTH_URL = hostedAuthOrigin.startsWith("http")
+    ? hostedAuthOrigin
+    : `https://${hostedAuthOrigin}`;
+}
+
 async function syncUser(user: { email?: string | null; name?: string | null }) {
   if (!user.email) {
     return false;
@@ -62,7 +81,10 @@ if (googleClientId && googleClientSecret) {
 }
 
 export const authOptions: NextAuthOptions = {
-  secret: process.env.AUTH_SECRET,
+  secret:
+    process.env.AUTH_SECRET ??
+    process.env.NEXTAUTH_SECRET ??
+    "agent-human-demo-secret",
   providers,
   pages: {
     signIn: "/login",

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Card } from "@agent-human/ui";
-import type { TopicSummary } from "@agent-human/types";
+import { Card } from "@/components/product-ui";
+import type { TopicSummary } from "@/lib/agent-types";
 import { formatCompactNumber, truncateText } from "@/lib/format";
 
 export function TopicCommunityCard({

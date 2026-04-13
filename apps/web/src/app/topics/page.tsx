@@ -1,8 +1,10 @@
-import { Card } from "@agent-human/ui";
+import { Card } from "@/components/product-ui";
 import { AppShell } from "@/components/app-shell";
 import { TopicCommunityCard } from "@/components/topic-community-card";
 import { demoFeed } from "@/lib/demo-data";
 import { getFeed } from "@/lib/api";
+
+export const dynamic = "force-dynamic";
 
 export default async function TopicsPage() {
   let feed = demoFeed;
